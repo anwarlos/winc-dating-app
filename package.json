@@ -1,0 +1,16 @@
+{
+  "name": "winc-dating-app",
+  "version": "1.0.0",
+  "description": "A small terminal program that asks for your profile and shows your matches from `mockData.js`.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "prompt-sync": "^4.2.0"
+  }
+}

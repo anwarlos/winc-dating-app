@@ -1,7 +1,7 @@
 "use strict";
 
 const mockData = require("./mockData.js").data;
-const prompt = require("prompt-sync")();
+const prompt = require("prompt-sync")({ sigint: true, eot: true }); // Ctrl+C or Ctrl+D stops the program
 
 const profile = {};
 
@@ -53,22 +53,22 @@ profile.max_age_interest = maxAge;
 // --- Gender and gender interest: M, F or X ---
 const genders = ["M", "F", "X"];
 
-let gender = prompt("What is your gender? (M, F or X) ").toUpperCase();
+let gender = prompt("What is your gender? (M, F or X) ").trim().toUpperCase();
 while (!genders.includes(gender)) {
-  gender = prompt("Please enter M, F or X: ").toUpperCase();
+  gender = prompt("Please enter M, F or X: ").trim().toUpperCase();
 }
 profile.gender = gender;
 
-let genderInterest = prompt("Which gender are you interested in? (M, F or X) ").toUpperCase();
+let genderInterest = prompt("Which gender are you interested in? (M, F or X) ").trim().toUpperCase();
 while (!genders.includes(genderInterest)) {
-  genderInterest = prompt("Please enter M, F or X: ").toUpperCase();
+  genderInterest = prompt("Please enter M, F or X: ").trim().toUpperCase();
 }
 profile.gender_preference = genderInterest;
 
 // --- Location: rural or city ---
-let location = prompt("Where do you live? (rural or city) ").toLowerCase();
+let location = prompt("Where do you live? (rural or city) ").trim().toLowerCase();
 while (location !== "rural" && location !== "city") {
-  location = prompt("Please enter rural or city: ").toLowerCase();
+  location = prompt("Please enter rural or city: ").trim().toLowerCase();
 }
 profile.location = location;
 
